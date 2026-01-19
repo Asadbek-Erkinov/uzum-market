@@ -1,0 +1,156 @@
+.wrapper_detail {
+
+    display: flex;
+    gap: 300px;
+   
+
+}
+
+#productImage {
+
+    width:100%;
+    border-radius: 15px;
+    border: 1px solid;
+
+}
+
+#price {
+
+    font-size: 24px;
+    font-weight: 550;
+    color:#7000FF;
+    margin-block:0px;
+    margin-bottom: 10px;
+    
+}
+
+.price-uzum-karta {
+
+    background-color: #7000FF;
+    font-size: 13px;
+    color: white;
+    border-radius: 3px;
+    padding: 2px;
+}
+
+.installment {
+
+    background-color: #dee6ff;
+    padding: 10px;
+    width: 200px;
+    padding-block: 20px;
+    border-radius: 15px;
+
+}
+
+.wrapper-oy {
+
+    padding: 5px;
+    background-color: #b9bdff7d;
+    border-radius: 5px;
+
+}
+
+.wrapper-oy button {
+
+    background-color: transparent;
+    color: rgba(0, 0, 0, 0.418);
+    border: none;
+    padding: 5px;
+    font-size: 15px;
+    border-radius: 5px;
+
+}
+
+.wrapper-oy button:hover {
+
+    background-color: azure;
+
+}
+
+#monthly {
+
+    margin: 0;
+    margin-top: 10px;
+    background-color: yellow;
+    padding: 5px;
+    border-radius: 5px;
+
+}
+
+.wrapper_minus  {
+
+    display: flex;
+    justify-content: space-between; 
+    margin-top: 20px;
+    border: 1px solid gray;
+    border-radius: 10px;
+    padding-inline: 10px;
+    align-items: center;
+
+}
+
+.wrapper_minus button {
+
+    border: none;
+    background-color: transparent;
+    font-size: 30px;
+    font-weight: 500;
+
+}
+
+.wrapper_minus span {
+
+    font-size: 25px;
+
+}
+
+.savat {
+
+    margin-top: 10px;
+    display: flex;
+    padding: 10px;
+    background-color: #b9bcff63;
+    width: max-content;
+    color: #7000FF;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 10px;
+
+
+}
+
+.right_wrapper {
+
+    border: 1px solid;
+    border-radius: 10px;
+    padding: 20px;
+    height: max-content;
+    margin-top: 100px;
+
+}
+
+.add-cart-btn {
+
+    padding: 10px;
+    font-size: 18px;
+    color: #7000FF;
+    background-color: #dee6ff;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+
+}
+
+
+#title {
+
+    width: 600px;
+
+}
+
+.left_wrapper {
+
+    width: 500px;
+
+}

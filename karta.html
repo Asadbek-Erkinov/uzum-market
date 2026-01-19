@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Joy tanlash</title>
+
+  <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
+
+  <style>
+    body {
+
+      background-color: #e1e4ffa2;
+
+    }
+
+
+    #map {
+      width: 100%;
+      height: 400px;
+    }
+
+    .wrapper-btn {
+      display: inline-flex;
+      background: #f2f2f2;
+      border-radius: 16px;
+      padding: 4px;
+    }
+
+    .btn {
+      border: none;
+      background: transparent;
+      padding: 12px 30px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: none;
+      /* ❌ hover animatsiya yo‘q */
+    }
+
+    /* 🔥 ACTIV BUTTON */
+    .btn.active {
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ❌ hover paytida ham rang o‘zgarmaydi */
+    .btn:hover {
+      background: inherit;
+    }
+
+    .green {
+      color: #2e9e5b;
+    }
+
+    .gray {
+      color: #6b7280;
+    }
+
+
+    .card {
+      background: #fff;
+      padding: 16px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+      max-width: 420px;
+    }
+
+    .card-left {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background: #ede9fe;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6d28d9;
+      font-weight: bold;
+    }
+
+    .card-title {
+      font-weight: 600;
+    }
+
+    .card-sub {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    /* ====== MODAL ====== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      width: 400px;
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .close {
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      outline: none;
+    }
+
+    .save-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #7c3aed;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .wrapper-uzum {
+
+      background-color: white;
+      padding: 10px;
+      width: 500px;
+      border-radius: 15px;
+      margin-inline: auto;
+
+    }
+
+    section {
+
+      margin-bottom: 200px;
+
+    }
+
+    .wrap-btn {
+
+      text-align: center;
+      align-items: center;
+      padding: 10px;
+      margin: 10px;
+
+    }
+
+    .btn-page {
+
+      width: 100%;
+      background-color: #7c3aed;
+      color: #fff;
+      padding-block: 10px;
+      margin-top: 20px;
+      display:inline-block;
+      font-size: 18px;
+      text-decoration: none;
+      border-radius: 15px;
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="map"></div>
+
+  <p id="result">Xaritani bosing...</p>
+
+
+  <main class="site-main">
+    <section class="">
+      <div class="container">
+        <div class="wrapper-uzum">
+          <h2 class="title-uzum">
+            Buyurtma
+          </h2>
+          <h3 class="title-h3">Uzum Market yetkazib berishi</h3>
+          <div class="wrap">
+            <h3 class="title-h3">Olish usuli</h3>
+            <div class="wrapper-btn">
+              <button class="btn active green" onclick="setActive(this)">
+                Topshirish punkti<br>
+                <small>bepul</small>
+              </button>
+
+              <button class="btn gray" onclick="setActive(this)">
+                Kuryer<br>
+                <small>30 000 so'm</small>
+              </button>
+            </div>
+            <p class="text">
+              Uzum Market topshirish punkti
+            </p>
+            <h3 class="h3-title">
+              Toshkent sh., Olmazor tumani, Qora-qamish 1/4 mavzesi, 28 uy (Avtosalon ro'parasi)
+            </h3>
+            <p class="text">Buyurtma 8 kun saqlanadi</p>
+          </div>
+          <div class="card" onclick="openModal()">
+            <div class="card-left">
+              <div class="avatar">👤</div>
+              <div>
+                <div id="title" class="card-title">Oluvchini qo‘shish</div>
+                <div id="sub" class="card-sub">Siz yoki buyurtma ishoniladigan inson</div>
+              </div>
+            </div>
+            ➜
+          </div>
+          <div class="wrap-btn">
+            <a class="btn-page" href="">sotib olish</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        Yangi oluvchi
+        <span class="close" onclick="closeModal()">×</span>
+      </div>
+
+      <div style="width: 90%;">
+        <label>Ism</label>
+        <input id="name">
+
+        <label>Familiya</label>
+        <input id="surname">
+
+        <label>Telefon raqami</label>
+        <input id="phone" value="+998">
+      </div>
+
+      <div class="btn-wrap">
+        <button class="save-btn" onclick="save()">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    ymaps.ready(init);
+
+    let placemark = null;
+
+    function init() {
+      const map = new ymaps.Map("map", {
+        center: [41.2995, 69.2401],
+        zoom: 12
+      });
+
+      map.events.add("click", function (e) {
+        const coords = e.get("coords");
+
+        if (!placemark) {
+          placemark = new ymaps.Placemark(coords);
+          map.geoObjects.add(placemark);
+        } else {
+          placemark.geometry.setCoordinates(coords);
+        }
+
+        document.getElementById("result").textContent = "📍 Joy tanlandi";
+      });
+    }
+
+    function setActive(clickedBtn) {
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      clickedBtn.classList.add('active');
+    }
+
+
+
+    function openModal() {
+      document.getElementById("modal").classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("active");
+    }
+
+    function save() {
+      const name = document.getElementById("name").value;
+      const surname = document.getElementById("surname").value;
+      const phone = document.getElementById("phone").value;
+
+      if (!name || !phone) return;
+
+      document.getElementById("title").textContent =
+        name + " " + surname;
+      document.getElementById("sub").textContent = phone;
+
+      closeModal();
+    }
+
+  </script>
+
+</body>
+
+</html>

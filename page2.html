@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Oluvchi qo‘shish</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 40px;
+}
+
+/* ====== MAIN CARD ====== */
+.card {
+    background: #fff;
+    padding: 16px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+    max-width: 420px;
+}
+
+.card-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: #ede9fe;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6d28d9;
+    font-weight: bold;
+}
+
+.card-title {
+    font-weight: 600;
+}
+
+.card-sub {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* ====== MODAL ====== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-box {
+    background: #fff;
+    border-radius: 16px;
+    width: 400px;
+    padding: 20px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.close {
+    cursor: pointer;
+    font-size: 20px;
+}
+
+label {
+    display: block;
+    margin: 10px 0 5px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    outline: none;
+}
+
+.save-btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #7c3aed;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- ====== CARD ====== -->
+<div class="card" onclick="openModal()">
+    <div class="card-left">
+        <div class="avatar">👤</div>
+        <div>
+            <div id="title" class="card-title">Oluvchini qo‘shish</div>
+            <div id="sub" class="card-sub">Siz yoki buyurtma ishoniladigan inson</div>
+        </div>
+    </div>
+    ➜
+</div>
+
+<!-- ====== MODAL ====== -->
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            Yangi oluvchi
+            <span class="close" onclick="closeModal()">×</span>
+        </div>
+
+        <div style="width: 90%;">
+          <label>Ism</label>
+        <input id="name">
+
+        <label>Familiya</label>
+        <input id="surname">
+
+        <label>Telefon raqami</label>
+        <input id="phone" value="+998">
+        </div>
+
+        <button class="save-btn" onclick="save()">Saqlash</button>
+    </div>
+</div>
+
+<script>
+function openModal() {
+    document.getElementById("modal").classList.add("active");
+}
+
+function closeModal() {
+    document.getElementById("modal").classList.remove("active");
+}
+
+function save() {
+    const name = document.getElementById("name").value;
+    const surname = document.getElementById("surname").value;
+    const phone = document.getElementById("phone").value;
+
+    if (!name || !phone) return;
+
+    document.getElementById("title").textContent =
+        name + " " + surname;
+    document.getElementById("sub").textContent = phone;
+
+    closeModal();
+}
+</script>
+
+</body>
+</html>

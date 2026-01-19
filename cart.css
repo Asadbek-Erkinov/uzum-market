@@ -1,0 +1,120 @@
+.cart-item {
+
+    display: flex;
+    justify-content: space-between;
+    width: 800px;
+    border: 1px solid;
+    border-radius: 15px;
+    padding: 10px;
+
+}
+
+.wrap-img img {
+
+    width: 100px;
+    border: 0.5px solid;
+    border-radius: 10px;
+
+}
+
+.wrap-img {
+
+    width: 500px;
+    display: flex;
+    gap: 30px;
+
+}
+
+.wrap-img h3 {
+
+    margin-top: 70px;
+
+}
+
+.wrap-price {
+
+    margin-top: 100px;
+
+}
+
+.wrap-price strong {
+
+    color: #7000ff;
+    font-size: 20px;
+    margin-bottom: 20px;
+    display: inline-block;
+
+}
+
+.wrap-price button {
+
+    background-color: transparent;
+    border: none;
+    font-size: 17px;
+
+}
+
+.wrap-btn  {
+
+    align-items: center;
+    border: 1px solid gray;
+    height: max-content;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 130px;
+
+}
+
+.wrap-btn button {
+
+    background-color: transparent;
+    border: none;
+    font-size: 18px;
+
+}
+
+
+.warp-dastavka {
+
+border-radius: 15px;
+border: 1px solid gray;
+padding: 20px;
+width: max-content;
+
+}
+
+
+.warpper_savat {
+
+    display: flex;
+    
+    gap: 30px;
+
+}
+
+.right {
+
+    margin-top: 75px;
+
+}
+
+.link-wrap {
+
+    display: flex;
+    align-items: center;
+    width: 100%;
+    text-align: center ;
+    margin-top: 20px;
+
+}
+
+.link  {
+
+     display: inline-block;
+     padding: 10px;
+     background-color: #7000ff;
+     width: 100%;
+     color: white;
+     border-radius: 15px;
+
+}

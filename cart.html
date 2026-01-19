@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Savat</title>
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="main_2.css">
+</head>
+
+<body>
+
+    <div class="overlay" id="authOverlay">
+        <div class="bottom-panel">
+            <div class="drag-indicator"></div>
+
+            <div id="stepLogin">
+                <h2>Xush kelibsiz</h2>
+                <input class="ipn-log" type="email" id="email" placeholder="Emailingiz">
+                <input class="ipn-log" type="password" id="pass" placeholder="Parolingiz">
+                <button class="btn-submit" onclick="handleLogin()">Davom etish</button>
+            </div>
+
+            <div id="stepOTP" style="display: none;">
+                <h2>Kodni kiriting</h2>
+                <div class="otp-group">
+                    <input type="   text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                </div>
+                <button class="btn-submit" onclick="handleOTP()">Tasdiqlash</button>
+            </div>
+            <p style="text-align:center; cursor:pointer; color: grey;" onclick="closeAuthPanel()">Bekor qilish</p>
+        </div>
+    </div>
+
+
+
+
+
+
+    <div class="modal-overlay" id="overlay">
+        <div class="modal-content">
+            <div class="handle"></div>
+            <div class="modal-header">
+                <h3>Shaharni tanlang</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+
+            <div class="search-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="citySearch" placeholder="Shaharni topish">
+            </div>
+
+            <div class="city-list-wrapper">
+                <ul class="city-list" id="cityList">
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="google_translate_element" style="display:none"></div>
+
+    <header class="header">
+        <div class="header_wrapper1">
+            <div class="container">
+                <div class="header_wrapper_1">
+                    <div class="wrapper_link1">
+                        <div class="location-trigger" id="openModal">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Shahar:</span> <b id="headerCityName">Toshkent</b>
+                        </div>
+                        <a class="header_link" href="">Topshirish punktlari</a>
+                    </div>
+                    <div class="wrapper_link2">
+                        <a class="color_link" href="">Sotuvchi bo'lish</a>
+                        <a class="color_link" href="">Topshirish punktini ochish</a>
+                        <a class="link_wrap" href="">Savol-javob</a>
+                        <a class="link_wrap" href="">Buyurtmalarim</a>
+                        <select class="til" id="my-lang-select">
+                            <option value="uz">O'zbekcha</option>
+                            <option value="ru">Русский</option>
+                        </select>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+
+            <div class="wrapper">
+                <div class="logo_wrapper">
+                    <img src="imges/Link → SVG.svg" alt="">
+                </div>
+                <div class="wrapper_katalog">
+                    <a class="katalog-link" href="">Katalog</a>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Mahsulotlarni qidirish..." id="main-search">
+                    <button type="button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="icons-header">
+                    <a href="#" class="auth-trigger" id="loginBtn">
+                        <i class="fa-regular fa-user"></i>
+                        Kirish
+                    </a>
+                    <a href=""><i class="fa-regular fa-heart"></i>Saralangan</a>
+                    <a href=""><i class="fa-solid fa-bag-shopping"></i></i>Savat</a>
+                </div>
+
+            </div>
+
+            <nav class="navbar">
+                <ul class="navbar_list">
+                    <li class="navbar_item">
+                        <img class="link_img" src="https://static.uzum.uz/baner/tovarnednew1612.png" alt="">
+                        <a href="" class="navbar_link">Hafta tovarlari</a>
+                    </li>
+                    <li class="navbar_item">
+                        <img class="link_img" src="https://static.uzum.uz/baner/feshn3110.png" alt="">
+                        <a href="" class="navbar_link">Qishki kolleksiya</a>
+                    </li>
+                    <li class="navbar_item">
+                        <img class="link_img" src="https://static.uzum.uz/baner/krasotanew1812.png" alt="">
+                        <a href="" class="navbar_link">Sizning go'zalligingiz</a>
+                    </li>
+                    <li class="navbar_item">
+                        <img class="link_img" src="https://static.uzum.uz/baner/hobbi2110.png" alt="">
+                        <a href="" class="navbar_link">Xobbi va ijod</a>
+                    </li>
+                    <li class="navbar_item">
+                        <img class="link_img" src="https://static.uzum.uz/baner/smart2010.png" alt="">
+                        <a href="" class="navbar_link">Smartfonlar</a>
+                    </li>
+                    <li class="navbar_item">
+                        <a href="" class="navbar_link_gray">Turizim baliq ovi va ovchilik</a>
+                    </li>
+                    <li class="navbar_item">
+                        <a href="" class="navbar_link_gray">Elektronika</a>
+                    </li>
+                    <li class="navbar_item">
+                        <a href="" class="navbar_link_gray">Maishiy texnika</a>
+                    </li>
+                    <li class="navbar_item">
+                        <a href="" class="navbar_link_gray">Kiyim</a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="warpper_savat">
+            <div class="left">
+                <h1>Savatingiz, <span id="count"></span> mahsulot</h1>
+                <div id="cart-list"></div>
+            </div>
+            <div class="right">
+                <div class="warp-dastavka">
+                    <h3 style="text-align: center; margin-bottom: 35px;">Topshirish punktiga bepul</h3>
+                    <p>Agar mahsulotingiz 1 000 000 so'm bo'lsa kuryer bepul</p>
+
+                    <div class="wrap_span">
+                        <h3 class="span_title">Buyurtmangiz</h3>
+                        <span id="productsTotal" style="margin-right: 25px;"></span>
+                        <span id="productsCount"></span>
+                    </div>
+                    <div class="wrap_span">
+                        <h3 class="span_title">jami</h3>
+                        <span id="uzumPrice" style=" color: #7000ff; font-size:18px; font-weight: 600;"></span>
+                    </div>
+                    <div class="wrpa_span">
+                        <h3 class="span_title">uzum kartasiz</h3>
+                        <span id="noUzumPrice"></span>
+                    </div>
+
+                    <div class="link-wrap">
+                        <a class="link" href="karta.html">Rasmiylashtirish</a>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <script src="cart.js"></script>
+</body>
+
+</html>
